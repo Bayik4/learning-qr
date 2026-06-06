@@ -75,7 +75,7 @@ export default function ListQuestionPage() {
                 className="mb-4 flex justify-center"
               >
                 <QRCodeCanvas
-                  value={question.qrValue}
+                  value={question.qr_value}
                   size={180}
                 />
               </div>
