@@ -1,13 +1,14 @@
 import { supabase } from "../config/supabase"
 
 export const questionApi = {
-  createQuestion: async ({ question, answer, point }) => {
+  createQuestion: async ({ question, answer, point, userId }) => {
     const { data, error } = await supabase
       .from("master_question")
       .insert({
         question,
         answer,
         point,
+        user_id: userId
       })
       .select()
       .single();
@@ -36,9 +37,13 @@ export const questionApi = {
   },
 
   getQuestions: async () => {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
     const { data, error } = await supabase
       .from("master_question")
       .select("*")
+      .eq("user_id", user.id)
       .order("id", { ascending: false });
 
     if (error) {

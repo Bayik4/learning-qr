@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { questionApi } from "../service/question.api";
+import { useAuth } from "../hooks/useAuth";
 
 export default function CreateQuestionPage() {
   const navigate = useNavigate();
+  const {user} = useAuth()
   const [loading, setLoading] = useState(false);
 
   const [form, setForm] = useState({
     question: "",
     answer: "",
-    point: 0,
+    point: 0
   });
 
   const handleSubmit = async (e) => {
@@ -33,7 +35,7 @@ export default function CreateQuestionPage() {
     try {
       setLoading(true);
 
-      await questionApi.createQuestion(form);
+      await questionApi.createQuestion({...form, userId: user.id});
 
       alert("Pertanyaan berhasil dibuat");
 
