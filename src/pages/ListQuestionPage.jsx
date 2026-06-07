@@ -1,7 +1,7 @@
-import { Link } from "react-router";
 import { QRCodeCanvas } from "qrcode.react";
 import { useEffect, useState } from "react";
 import { questionApi } from "../service/question.api";
+import AdminLayout from "../layouts/AdminLayout";
 
 export default function ListQuestionPage() {
   const [questions, setQuestions] = useState([]);
@@ -44,6 +44,8 @@ export default function ListQuestionPage() {
   };
 
   return (
+    <AdminLayout>
+
     <div className="min-h-screen bg-slate-100 p-6">
       <div className="mx-auto max-w-7xl">
         <div className="mb-6 flex items-center justify-between">
@@ -55,13 +57,6 @@ export default function ListQuestionPage() {
               Kelola QR Code dan skor pertanyaan
             </p>
           </div>
-
-          <Link
-            to="/questions/create"
-            className="rounded-lg bg-green-600 px-4 py-2 text-white transition hover:bg-green-700"
-          >
-            + Create Question
-          </Link>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -104,5 +99,7 @@ export default function ListQuestionPage() {
         </div>
       </div>
     </div>
+
+    </AdminLayout>
   );
 }
