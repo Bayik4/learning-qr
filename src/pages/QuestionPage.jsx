@@ -64,7 +64,7 @@ export default function QuestionPage() {
       setSubmitting(true);
 
       // TODO:
-      await answerApi.createAnswer({
+      const result = await answerApi.createAnswer({
         name: participant.name,
         questionId: question.id,
         answer,
@@ -72,7 +72,14 @@ export default function QuestionPage() {
         isCorrect
       });
 
-      navigate("/questions/success");
+      navigate("/questions/success", {
+        state: {
+          isCorrect: result.is_correct,
+          score: result.point,
+          maxScore: question.point,
+          question: question.question,
+        },
+      });
 
       setAnswer("");
     } catch (error) {
