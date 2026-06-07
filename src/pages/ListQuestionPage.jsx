@@ -2,6 +2,7 @@ import { QRCodeCanvas } from "qrcode.react";
 import { useEffect, useState } from "react";
 import { questionApi } from "../service/question.api";
 import AdminLayout from "../layouts/AdminLayout";
+import { Link } from "react-router";
 
 export default function ListQuestionPage() {
   const [questions, setQuestions] = useState([]);
@@ -94,6 +95,13 @@ export default function ListQuestionPage() {
               >
                 Download QR
               </button>
+
+              <Link
+                to={`/questions/${question.id}/result`}
+                className="mt-2 block w-full rounded-lg bg-green-600 px-4 py-2 text-center text-white hover:bg-green-700"
+              >
+                Lihat Hasil
+              </Link>
             </div>
           ))}
         </div>

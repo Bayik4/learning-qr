@@ -6,6 +6,8 @@ export const answerApi = {
     name,
     answer,
     questionId,
+    point,
+    isCorrect
   }) => {
     const { data, error } = await supabase
       .from("master_answer")
@@ -13,6 +15,8 @@ export const answerApi = {
         name,
         answer,
         question_id: questionId,
+        point,
+        is_correct: isCorrect
       })
       .select()
       .single();
@@ -22,5 +26,5 @@ export const answerApi = {
     }
 
     return data;
-  },
+  }
 };

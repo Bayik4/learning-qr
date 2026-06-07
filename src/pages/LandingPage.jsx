@@ -1,6 +1,9 @@
 import { Link } from "react-router";
+import {useAuth} from "../hooks/useAuth"
 
 export default function LandingPage() {
+  const {user} = useAuth()
+
   return (
     <div className="min-h-screen bg-slate-50">
       {/* Navbar */}
@@ -14,12 +17,14 @@ export default function LandingPage() {
           </Link>
 
           <div className="flex items-center gap-3">
-            <Link
-              to="/login"
-              className="rounded-lg border border-slate-300 px-4 py-2 font-medium text-slate-700 transition hover:bg-slate-100"
-            >
-              Login
-            </Link>
+            {!user && (
+              <Link
+                to="/login"
+                className="rounded-lg border border-slate-300 px-4 py-2 font-medium text-slate-700 transition hover:bg-slate-100"
+              >
+                Login
+              </Link>
+            )}
 
             <Link
               to="/questions/list"

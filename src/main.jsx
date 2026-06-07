@@ -10,6 +10,7 @@ import ProtectedRoute from './components/ProtectedRoute.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import { AuthProvider } from './context/AuthProvider.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
+import QuestionResultPage from './pages/QuestionResultPage.jsx'
 
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
@@ -36,6 +37,15 @@ createRoot(document.getElementById('root')).render(
           element={
             <ProtectedRoute>
               <CreateQuestionPage />
+            </ProtectedRoute>
+          }
+        />
+  
+          <Route
+          path="/questions/:id/result"
+          element={
+            <ProtectedRoute>
+              <QuestionResultPage />
             </ProtectedRoute>
           }
         />

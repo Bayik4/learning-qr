@@ -52,20 +52,24 @@ export default function QuestionPage() {
       return;
     }
 
+    const isCorrect =
+      answer.trim().toLowerCase() ===
+      question.answer.trim().toLowerCase();
+
+    const score = isCorrect
+      ? question.point
+      : 0;
+
     try {
       setSubmitting(true);
-
-      console.log({
-        name: participant.name,
-        questionId: question.id,
-        answer,
-      });
 
       // TODO:
       await answerApi.createAnswer({
         name: participant.name,
         questionId: question.id,
         answer,
+        point: score,
+        isCorrect
       });
 
       navigate("/questions/success");

@@ -77,4 +77,17 @@ export const questionApi = {
       throw error;
     }
   },
+
+  getQuestionResult: async (questionId) => {
+    const { data, error } = await supabase
+      .from("master_answer")
+      .select("*")
+      .eq("question_id", questionId);
+
+    if (error) {
+      throw error;
+    }
+
+    return data;
+  }
 };
